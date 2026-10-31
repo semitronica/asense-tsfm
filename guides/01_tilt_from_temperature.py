@@ -14,8 +14,9 @@ of hourly records between two re-mountings (April to July 2026). Its tilt change
 thousandths of a degree, close to the sensor's resolution, so this is a test of method,
 not of a moving structure. The result is reported whatever it is.
 
-Model: google/timesfm-2.5-200m-transformers, run locally in float32 on Apple Silicon
-(MPS) or CPU. Check its licence on the model card before reusing it.
+Model: google/timesfm-2.5-200m-transformers (revision 5a9806b9), licence Apache-2.0 as
+stated on its Hugging Face model card. Run locally in float32 on Apple Silicon (MPS)
+or CPU.
 
 Result on 2026-07-25 to 07-30 (run of 2026-10-31, 41 s on an M-series Mac, MPS),
 mean absolute error over 128 h in thousandths of a degree of theta:

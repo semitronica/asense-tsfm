@@ -31,4 +31,8 @@ Each guide prints its errors and run time and saves a plot in `guides/plots/`.
 
 ## Licence
 
-See `LICENSE`. Each model keeps its own licence, recorded in its guide.
+See `LICENSE`. Each model keeps its own licence, as stated on its model card and recorded in its guide:
+
+| Model | Checkpoint | Licence |
+|---|---|---|
+| TimesFM 2.5 | `google/timesfm-2.5-200m-transformers` | Apache-2.0 |
