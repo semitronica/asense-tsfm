@@ -32,6 +32,16 @@ Each guide prints its errors and run time and saves a plot in `guides/plots/`.
 | `03_finetune_chronos.py` | Does fine-tuning Chronos-2 on your own sensor make its forecasts better? | Chronos-2 LoRA fine-tune, against zero-shot and same hour yesterday | No: fine-tuned MAE 1.09 vs zero-shot 0.45 and same hour yesterday 0.40 (thousandths of a degree); the record is too short and quiet |
 | `04_odd_vibration.py` | Which vibration records look odd? | MOMENT reconstruction error, against an RMS z-score and an FFT peak shift | The methods flag different records; RMS catches knocks, the FFT peak means nothing on a noise floor, MOMENT's top record falls on the day the unit was re-mounted |
 
+## Notebooks
+
+`notebooks/` holds each guide as a Jupyter notebook, with its question as the title, generated from the scripts:
+
+```sh
+uv run --no-project --with nbformat python scripts/make_notebooks.py
+```
+
+Each notebook moves into `guides/` first, so it finds the data helper and writes its plots there. The notebooks are checked to compile but not re-run on every change, because the models take minutes to load and train; the results quoted in each guide come from running its script.
+
 ## Licence
 
 See `LICENSE`. Each model keeps its own licence, as stated on its model card and recorded in its guide:
