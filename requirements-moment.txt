@@ -1,0 +1,7 @@
+# Guide 4 only: momentfm pins transformers 4.33, so it runs in its own environment (Python 3.11).
+momentfm==0.1.4
+transformers==4.33.3
+torch==2.15.0
+duckdb==2.0.0
+pandas
+numpy

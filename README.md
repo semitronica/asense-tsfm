@@ -30,6 +30,7 @@ Each guide prints its errors and run time and saves a plot in `guides/plots/`.
 | `01_tilt_from_temperature.py` | Can a foundation model forecast a sensor's tilt from temperature? | TimesFM 2.5 with temperature as a covariate | The straight line on temperature wins (MAE 0.23 vs 0.29 thousandths of a degree) |
 | `02_unusual_days.py` | Which days in a tilt record look unusual? | TimesFM 2.5 and Chronos-2 forecast error, against a rolling z-score | The two models agree (r = 0.97, same top five); the z-score shares two of their days and flags slow level drifts they miss |
 | `03_finetune_chronos.py` | Does fine-tuning Chronos-2 on your own sensor make its forecasts better? | Chronos-2 LoRA fine-tune, against zero-shot and same hour yesterday | No: fine-tuned MAE 1.09 vs zero-shot 0.45 and same hour yesterday 0.40 (thousandths of a degree); the record is too short and quiet |
+| `04_odd_vibration.py` | Which vibration records look odd? | MOMENT reconstruction error, against an RMS z-score and an FFT peak shift | The methods flag different records; RMS catches knocks, the FFT peak means nothing on a noise floor, MOMENT's top record falls on the day the unit was re-mounted |
 
 ## Licence
 
@@ -39,3 +40,4 @@ See `LICENSE`. Each model keeps its own licence, as stated on its model card and
 |---|---|---|
 | TimesFM 2.5 | `google/timesfm-2.5-200m-transformers` | Apache-2.0 |
 | Chronos-2 | `amazon/chronos-2` | Apache-2.0 |
+| MOMENT | `AutonLab/MOMENT-1-small` | MIT |
