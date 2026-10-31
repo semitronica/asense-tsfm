@@ -4,3 +4,4 @@ duckdb==2.0.0
 pandas
 numpy
 matplotlib
+chronos-forecasting==2.3.2

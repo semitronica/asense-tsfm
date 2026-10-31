@@ -28,6 +28,7 @@ Each guide prints its errors and run time and saves a plot in `guides/plots/`.
 | Guide | Question | Model | Result on ASENSE00000005 |
 |---|---|---|---|
 | `01_tilt_from_temperature.py` | Can a foundation model forecast a sensor's tilt from temperature? | TimesFM 2.5 with temperature as a covariate | The straight line on temperature wins (MAE 0.23 vs 0.29 thousandths of a degree) |
+| `02_unusual_days.py` | Which days in a tilt record look unusual? | TimesFM 2.5 and Chronos-2 forecast error, against a rolling z-score | The two models agree (r = 0.97, same top five); the z-score shares two of their days and flags slow level drifts they miss |
 
 ## Licence
 
@@ -36,3 +37,4 @@ See `LICENSE`. Each model keeps its own licence, as stated on its model card and
 | Model | Checkpoint | Licence |
 |---|---|---|
 | TimesFM 2.5 | `google/timesfm-2.5-200m-transformers` | Apache-2.0 |
+| Chronos-2 | `amazon/chronos-2` | Apache-2.0 |
