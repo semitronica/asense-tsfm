@@ -1,0 +1,6 @@
+transformers==5.22.1
+torch==2.15.0
+duckdb==2.0.0
+pandas
+numpy
+matplotlib

@@ -1,0 +1,34 @@
+# asense-tsfm
+
+Guides to running and fine-tuning time-series foundation models on Asense sensor data, each answering one question and comparing the model with a simple baseline. Every result is reported as it came out, including when the baseline wins.
+
+Everything runs locally, on Apple Silicon (MPS) or CPU. Checkpoints are downloaded from Hugging Face on first use and are not part of this repo.
+
+## The data
+
+The guides run on the public export of one reference sensor, ASENSE00000005 (one Parquet folder per table). Point them at it:
+
+```sh
+export ASENSE_DATA=/path/to/asense-dataset/data
+```
+
+Without `ASENSE_DATA`, the guides look for `../asense-dataset/data` next to this repo. ASENSE00000005 is a stationary unit: its tilt and temperature records are real, but its tilt only changes by thousandths of a degree and was re-mounted several times, so the guides work on its longest stable stretches and say what that data can and cannot show.
+
+## Run
+
+```sh
+cd guides
+uv run --with-requirements ../requirements.txt python 01_tilt_from_temperature.py
+```
+
+Each guide prints its errors and run time and saves a plot in `guides/plots/`.
+
+## Guides
+
+| Guide | Question | Model | Result on ASENSE00000005 |
+|---|---|---|---|
+| `01_tilt_from_temperature.py` | Can a foundation model forecast a sensor's tilt from temperature? | TimesFM 2.5 with temperature as a covariate | The straight line on temperature wins (MAE 0.23 vs 0.29 thousandths of a degree) |
+
+## Licence
+
+See `LICENSE`. Each model keeps its own licence, recorded in its guide.
