@@ -31,6 +31,10 @@ Each guide prints its errors and run time and saves a plot in `guides/plots/`.
 | `02_unusual_days.py` | Which days in a tilt record look unusual? | TimesFM 2.5 and Chronos-2 forecast error, against a rolling z-score | The two models agree (r = 0.97, same top five); the z-score shares two of their days and flags slow level drifts they miss |
 | `03_finetune_chronos.py` | Does fine-tuning Chronos-2 on your own sensor make its forecasts better? | Chronos-2 LoRA fine-tune, against zero-shot and same hour yesterday | No: fine-tuned MAE 1.09 vs zero-shot 0.45 and same hour yesterday 0.40 (thousandths of a degree); the record is too short and quiet |
 | `04_odd_vibration.py` | Which vibration records look odd? | MOMENT reconstruction error, against an RMS z-score and an FFT peak shift | The methods flag different records; RMS catches knocks, the FFT peak means nothing on a noise floor, MOMENT's top record falls on the day the unit was re-mounted |
+| `05_tilt_chain.py` | Can one model learn a whole tilt chain at once? | TOTO multivariate fine-tune | Outline: data loading only; uses simulated demo data, since one device is not a chain |
+| `06_cross_structure.py` | Does a model trained on one structure forecast another? | TOTO refit | Outline: data loading only; two mountings of ASENSE00000005 stand in for two structures |
+| `07_noise_tomorrow.py` | Can a model forecast tomorrow's noise levels? | Chronos-2 and TOTO 2 zero-shot | Outline: needs an Environmental Sensor export |
+| `08_timesnet_scratch.py` | Does a small model trained from scratch match a fine-tuned one? | TimesNet | Outline: data loading only, same split as guide 3 |
 
 ## Notebooks
 
