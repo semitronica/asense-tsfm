@@ -29,6 +29,7 @@ Each guide prints its errors and run time and saves a plot in `guides/plots/`.
 |---|---|---|---|
 | `01_tilt_from_temperature.py` | Can a foundation model forecast a sensor's tilt from temperature? | TimesFM 2.5 with temperature as a covariate | The straight line on temperature wins (MAE 0.23 vs 0.29 thousandths of a degree) |
 | `02_unusual_days.py` | Which days in a tilt record look unusual? | TimesFM 2.5 and Chronos-2 forecast error, against a rolling z-score | The two models agree (r = 0.97, same top five); the z-score shares two of their days and flags slow level drifts they miss |
+| `03_finetune_chronos.py` | Does fine-tuning Chronos-2 on your own sensor make its forecasts better? | Chronos-2 LoRA fine-tune, against zero-shot and same hour yesterday | No: fine-tuned MAE 1.09 vs zero-shot 0.45 and same hour yesterday 0.40 (thousandths of a degree); the record is too short and quiet |
 
 ## Licence
 

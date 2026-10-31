@@ -5,3 +5,4 @@ pandas
 numpy
 matplotlib
 chronos-forecasting==2.3.2
+peft==0.21.2
